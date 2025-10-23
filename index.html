@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Interactive Unit Circle Clock</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Interactive Unit Circle Clock</h1>
+  </header>
+
+  <main class="main-center">
+
+    <!-- Canvas + Theme Button Row -->
+    <div class="canvas-row">
+      <div class="canvas-wrap">
+        <canvas id="unitCircle" width="700" height="700"></canvas>
+      </div>
+      <div id="controls">
+        <button id="themeToggle" aria-pressed="false">Switch to Dark</button>
+      </div>
+    </div>
+
+    <!-- Angle Controls -->
+    <div class="controls-row">
+      <label for="angleInput">Angle (°)</label>
+      <input type="number" id="angleInput" min="0" max="360" step="1" value="0">
+      <input type="range" id="angleSlider" min="0" max="360" step="1" value="0">
+      <div class="rad-display">Radians: <span id="angleRad">0</span></div>
+    </div>
+
+    <!-- Trig Info Bubbles -->
+    <div id="info" class="bubbles">
+      <div class="bubble">Quadrant: <strong><span id="quadrant">I</span></strong></div>
+      <div class="bubble">Angle: <strong><span id="angle">0</span>°</strong> (<span id="radians">0</span>)</div>
+      <div class="bubble">cos(θ): <strong><span id="cos">1</span></strong></div>
+      <div class="bubble">sin(θ): <strong><span id="sin">0</span></strong></div>
+      <div class="bubble">tan(θ): <strong><span id="tan">0</span></strong></div>
+      <div class="bubble">csc(θ): <strong><span id="csc">undefined</span></strong></div>
+      <div class="bubble">sec(θ): <strong><span id="sec">1</span></strong></div>
+      <div class="bubble">cot(θ): <strong><span id="cot">undefined</span></strong></div>
+    </div>
+
+    <p class="footer">
+      Move your mouse over the circle or use the slider/input to set the hour hand. The bubbles show exact symbolic values (in π form) when possible.
+    </p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
